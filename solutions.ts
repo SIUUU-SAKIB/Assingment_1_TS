@@ -1,7 +1,6 @@
 
-const multiplyValue = (num: number, multiplyer?: number) => {
-    if (multiplyer) return num * multiplyer
-    else  return num
+function multiplyValue(value: number, multiplier?: number): number {
+  return value * (multiplier ?? 2);
 }
 
 
@@ -18,15 +17,12 @@ const processInput = (value:IInput) => {
 }
 
 
-type Coordinate = readonly [latitude:number, longitude:number, locationName:string];
-const formatCoordinate = (coordinate:Coordinate):string => {
-const [latitude, longitude, locationName]= coordinate;
-return `location ${locationName} ${latitude} ${longitude}`
-}
-
-
-const concatenateArrays = <T>(...arr: T[][]): T[] => {
-  return arr.reduce<T[]>((result, aray) => result.concat(aray), []);
+function formatCoordinate(
+  coordination: readonly [number, number, string]
+): string {
+  const [latitude, longitude, locationName] = coordination;
+  const res = `Location: ${locationName} (${latitude}, ${longitude})`
+  return res;
 }
 
 
@@ -82,12 +78,14 @@ const manager = new Manager("Alice", 50000, "Engineering");
 
 
 
-const validateAgeAsync = async(age: number): Promise<string> => {
-  if (age < 18) {
-    throw new Error("Access deied: Must be 18 or older");
-  }
-
-  return new Promise<string>((res) => {
-    setTimeout(() => console.log("Access Granted"), 1000);
+function validateAgeAsync(age: number): Promise<string> {
+  return new Promise((res, rej) => {
+    if (age < 18) {
+      rej(new Error("Access Denied, Must be 18 or older"));
+      return;
+    }
+    setTimeout(() => {
+      res("Access grated");
+    }, 1000);
   });
 }
