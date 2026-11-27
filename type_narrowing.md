@@ -1,84 +1,45 @@
 # Q: What is Type Narrowing in TypeScript?
 
-Provide practical examples using `typeof`, `instanceof`, and the `in` operator.
-
 ## Ans
 
-Type narrowing is an important feature of TypeScript. It makes TypeScript more flexible with variable. We can do more specific and predictable work with TypeScript by narrowing the types such as union type like `string | number`.
+Type narrowing is an important feature of TypeScript. It makes TypeScript more flexible and helps us work with variables more safely. By narrowing types, we can perform more specific and predictable operations. For example, when using a union type like `string | number`, TypeScript allows us to identify the actual type before performing an operation.
 
----
+There are several ways to narrow types in TypeScript. Some common methods are `typeof`, `instanceof`, and the `in` operator.
 
-### `typeof` method
+### 1. `typeof` Operator
+
+The `typeof` operator helps us check the type of a variable at runtime. It is commonly used with primitive types like string, number, and boolean.
 
 ```ts
-const roleNumber = (role: number | string) => {
+function roleNumber(role: number | string) {
   if (typeof role === "string") {
-    // TypeScript knows `role` is a string here
     console.log(role.toUpperCase());
   } else {
-    // TypeScript knows `role` is a number here
     console.log(role.toFixed(2));
   }
 }
-
-roleNumber("abc123"); // Outputs: ABC123
 ```
 
-### `instanceof` method
+### 2. `instanceof` Operator
+
+The `instanceof` operator helps us identify whether an object belongs to a particular class.
 
 ```ts
-class Wolf {
-  howl() {
-    console.log("woof!");
-  }
+if (animal instanceof Wolf) {
+  animal.howl();
 }
-
-class Cat {
-  meow() {
-    console.log("Meow!");
-  }
-}
-
-function speak(animal: Wolf | Cat) {
-  if (animal instanceof Wolf) {
-    // TypeScript knows `animal` is a Dog here
-    animal.howl();
-  } else {
-    // TypeScript knows `animal` is a Cat here
-    animal.meow();
-  }
-}
-
-speak(new Wolf()); // Outputs: Woof!
 ```
 
-### `in` operator
+### 3. `in` Operator
+
+The `in` operator checks whether a particular property exists inside an object. It is useful when working with different interfaces or object types.
 
 ```ts
-interface Admin {
-  name: string;
-  manageUsers(): void;
+if ("manageUsers" in account) {
+  account.manageUsers();
+} else {
+  account.login();
 }
-
-interface User {
-  name: string;
-  login(): void;
-}
-
-function handleAccount(account: Admin | User) {
-  if ("manageUsers" in account) {
-    // TypeScript knows `account` is an Admin here
-    account.manageUsers();
-  } else {
-    // TypeScript knows `account` is a User here
-    account.login();
-  }
-}
-
-const adminObj: Admin = {
-  name: "Alice",
-  manageUsers: () => console.log("Managing users...")
-};
-
-handleAccount(adminObj); // Outputs: Managing users...
 ```
+
+**In conclusion**, type narrowing helps us write safer, cleaner, and more predictable TypeScript code.

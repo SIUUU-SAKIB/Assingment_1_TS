@@ -27,6 +27,15 @@ function formatCoordinate(
 
 
 
+const concatenateArrays = <T>(...arr: T[][]): T[]=> {
+  return arr.reduce((res, cur) => {
+    return res.concat(cur);
+  }, []);
+}
+
+
+
+
 interface Course {
   title: string;
   students: number;
@@ -78,14 +87,14 @@ const manager = new Manager("Alice", 50000, "Engineering");
 
 
 
-function validateAgeAsync(age: number): Promise<string> {
-  return new Promise((res, rej) => {
-    if (age < 18) {
-      rej(new Error("Access Denied, Must be 18 or older"));
-      return;
-    }
+async function validateAgeAsync(age: number): Promise<string> {
+  if (age < 18) {
+    throw new Error("Access Denied: Must be 18 or older");
+  }
+
+  return new Promise((res) => {
     setTimeout(() => {
-      res("Access grated");
+      res("Access Granted");
     }, 1000);
   });
 }
